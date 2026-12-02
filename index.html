@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14243a">
-  <meta name="description" content="کتابخانه حقوقی رحیمی؛ مرجع دسته‌بندی و جست‌وجوی مطالب و مقالات حقوقی.">
-  <title>کتابخانه حقوقی رحیمی</title>
+  <meta name="description" content="مقالات حقوقی املاک و مستغلات؛ بررسی مقررات معاملات، اسناد مالکیت، اجاره، دعاوی ملکی و ثبت رسمی اموال غیرمنقول.">
+  <title>مقالات حقوق ملکی | کتابخانه حقوقی رحیمی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,66 +14,53 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="صفحه اصلی کتابخانه حقوقی رحیمی">
+    <a class="brand" href="./" aria-label="صفحه اصلی">
       <span class="brand-mark">ر</span>
-      <span><strong>کتابخانه حقوقی رحیمی</strong><small>دانش حقوقی، منظم و قابل جست‌وجو</small></span>
+      <span><strong>کتابخانه حقوقی رحیمی</strong></span>
     </a>
     <nav aria-label="ناوبری اصلی">
-      <a href="#library">کتابخانه</a>
-      <a href="#about">درباره کتابخانه</a>
+      <a href="#library">مقالات ملکی</a>
     </nav>
   </header>
-
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">مرجع محتوای حقوقی</p>
-        <h1>جست‌وجو در کتابخانه حقوقی</h1>
-        <p class="hero-description">مطالب و مقالات حقوقی را بر اساس عنوان، موضوع یا کلیدواژه پیدا کنید.</p>
+        <p class="eyebrow">حقوق املاک و مستغلات</p>
+        <h1>مقالات حقوق ملکی</h1>
+        <p class="hero-description">مقالات مربوط به معاملات املاک، مالکیت، اسناد، اجاره، اراضی و دعاوی ملکی.</p>
         <form class="search-form" id="search-form" role="search">
           <label class="sr-only" for="search-input">عبارت مورد جست‌وجو</label>
-          <input id="search-input" type="search" placeholder="مثلاً تخلیه ملک، اجاره، چک..." autocomplete="off">
+          <input id="search-input" type="search" placeholder="جست‌وجو در مقالات ملکی..." autocomplete="off">
           <button type="submit">جست‌وجو</button>
         </form>
-        <p class="search-hint">جست‌وجو در عنوان، خلاصه و متن مطالبِ ثبت‌شده انجام می‌شود.</p>
       </div>
       <div class="hero-decoration" aria-hidden="true"><span>§</span><i></i><b></b></div>
     </section>
-
     <section class="library-section" id="library">
       <div class="section-heading">
-        <div><p class="eyebrow">دسترسی موضوعی</p><h2>دسته‌بندی مطالب</h2></div>
-        <span class="result-count" id="result-count">۰ مطلب</span>
+        <div><p class="eyebrow">موضوعات</p><h2>فهرست مقالات</h2></div>
+        <span class="result-count" id="result-count">۰ مقاله</span>
       </div>
-      <div class="category-list" id="category-list" aria-label="دسته‌بندی مطالب">
-        <button class="category-chip active" type="button" data-category="همه">همه موضوعات</button>
-        <button class="category-chip" type="button" data-category="حقوق ملکی">حقوق ملکی</button>
-        <button class="category-chip" type="button" data-category="حقوق مدنی">حقوق مدنی</button>
-        <button class="category-chip" type="button" data-category="حقوق کیفری">حقوق کیفری</button>
-        <button class="category-chip" type="button" data-category="حقوق خانواده">حقوق خانواده</button>
-        <button class="category-chip" type="button" data-category="قراردادها">قراردادها</button>
+      <div class="category-list" id="category-list" aria-label="دسته‌بندی مقالات">
+        <button class="category-chip active" type="button" data-category="همه">همه مقالات</button>
+        <button class="category-chip" type="button" data-category="معاملات و قراردادهای ملکی">معاملات و قراردادها</button>
+        <button class="category-chip" type="button" data-category="اسناد و ثبت املاک">اسناد و ثبت املاک</button>
+        <button class="category-chip" type="button" data-category="مالکیت و دعاوی ملکی">مالکیت و دعاوی</button>
+        <button class="category-chip" type="button" data-category="اجاره و تخلیه">اجاره و تخلیه</button>
+        <button class="category-chip" type="button" data-category="اراضی و ساخت‌وساز">اراضی و ساخت‌وساز</button>
       </div>
-      <div class="results-meta" id="results-meta" aria-live="polite">فهرست مطالب</div>
+      <div class="results-meta" id="results-meta" aria-live="polite">فهرست مقالات</div>
       <div class="article-grid" id="article-grid"></div>
       <div class="empty-state" id="empty-state">
         <span class="empty-icon">⌕</span>
-        <h3>هنوز مطلبی در کتابخانه ثبت نشده است</h3>
-        <p>پس از افزودن مقالات و منابع، فهرست آن‌ها در این بخش نمایش داده می‌شود.</p>
+        <h3>مقاله‌ای ثبت نشده است</h3>
+        <p>مقالات پس از تکمیل بررسی حقوقی و ویرایش منتشر می‌شوند.</p>
       </div>
-    </section>
-
-    <section class="about-section" id="about">
-      <div>
-        <p class="eyebrow">درباره این پایگاه</p>
-        <h2>کتابخانه حقوقی رحیمی</h2>
-      </div>
-      <p>این پایگاه برای گردآوری، دسته‌بندی و جست‌وجوی مطالب حقوقی ایجاد شده است. محتوای هر مطلب باید با ذکر منبع و تاریخ آخرین بازبینی منتشر شود. مطالب این پایگاه جایگزین بررسی اسناد و مشاوره متناسب با وضعیت هر پرونده نیست.</p>
     </section>
   </main>
-
   <footer class="site-footer">
     <span>کتابخانه حقوقی رحیمی</span>
-    <span class="footer-links"><a href="https://rahimivakil1.ir/" target="_blank" rel="noopener noreferrer">وب‌سایت اصلی</a><span>© <span id="year"></span> کلیه حقوق محفوظ است.</span></span>
+    <span class="footer-links"><a href="https://rahimivakil1.ir/" target="_blank" rel="noopener noreferrer">وب‌سایت اصلی</a><span>© <span id="year"></span></span></span>
   </footer>
 </body>
 </html>
