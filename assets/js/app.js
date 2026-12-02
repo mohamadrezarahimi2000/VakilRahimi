@@ -1,55 +1,6 @@
-const articles = [
-  {
-    title: "قانون الزام به ثبت رسمی معاملات املاک؛ آثار و شرایط اجرا",
-    category: "اسناد و ثبت املاک",
-    summary: "بررسی دامنه قانون الزام به ثبت رسمی معاملات اموال غیرمنقول، شرط زمانی اجرای ماده ۱، آثار ثبت‌نکردن معامله و نقش دفاتر اسناد رسمی.",
-    url: "articles/official-registration-real-estate.html",
-    keywords: ["قانون الزام به ثبت رسمی معاملات اموال غیرمنقول","ثبت رسمی ملک","قولنامه","مبایعه نامه","سند عادی","دفترخانه","سامانه ثبت الکترونیک اسناد"],
-    content: "معاملات املاک ثبت اسناد مالکیت دعاوی ملکی"
-  }
-];
-const grid = document.getElementById("article-grid");
-const empty = document.getElementById("empty-state");
-const count = document.getElementById("result-count");
-const meta = document.getElementById("results-meta");
-const searchForm = document.getElementById("search-form");
-const searchInput = document.getElementById("search-input");
-const categoryList = document.getElementById("category-list");
-let activeCategory = "همه";
-const normalize = value => String(value || "").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").toLocaleLowerCase("fa").trim();
-function render(){
-  const query = normalize(searchInput.value);
-  const filtered = articles.filter(article => {
-    const categoryMatch = activeCategory === "همه" || article.category === activeCategory;
-    const searchable = normalize([article.title,article.summary,article.content,article.category,...(article.keywords||[])].join(" "));
-    return categoryMatch && (!query || searchable.includes(query));
-  });
-  grid.innerHTML = "";
-  filtered.forEach(article => {
-    const card = document.createElement("article");
-    card.className = "article-card";
-    const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = article.category;
-    const title = document.createElement("h3"); title.textContent = article.title;
-    const summary = document.createElement("p"); summary.textContent = article.summary;
-    const link = document.createElement("a"); link.href = article.url; link.textContent = "مطالعه مقاله";
-    card.append(tag,title,summary,link); grid.append(card);
-  });
-  count.textContent = new Intl.NumberFormat("fa-IR").format(filtered.length) + " مقاله";
-  meta.textContent = query ? "نتایج جست‌وجو برای: " + searchInput.value : "فهرست مقالات";
-  empty.hidden = filtered.length !== 0;
-  if(filtered.length === 0 && articles.length > 0){
-    empty.querySelector("h3").textContent = "مقاله‌ای با این مشخصات پیدا نشد";
-    empty.querySelector("p").textContent = "عبارت جست‌وجو یا دسته‌بندی انتخاب‌شده را تغییر دهید.";
-  }
-}
-searchForm.addEventListener("submit",event=>{event.preventDefault();render()});
-searchInput.addEventListener("input",render);
-categoryList.addEventListener("click",event=>{
-  const button = event.target.closest("button[data-category]");
-  if(!button)return;
-  activeCategory = button.dataset.category;
-  categoryList.querySelectorAll("button").forEach(item=>item.classList.toggle("active",item===button));
-  render();
-});
-document.getElementById("year").textContent = new Date().toLocaleDateString("fa-IR-u-nu-latn",{year:"numeric"});
-render();
+const grid=document.getElementById("article-grid"),empty=document.getElementById("empty-state"),count=document.getElementById("result-count"),meta=document.getElementById("results-meta"),form=document.getElementById("search-form"),input=document.getElementById("search-input"),cats=document.getElementById("category-list");
+let articles=[],active="همه";
+const norm=s=>String(s||"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").toLocaleLowerCase("fa").trim();
+function render(){const q=norm(input.value),list=articles.filter(a=>(active==="همه"||a.category===active)&&(!q||norm([a.title,a.summary,a.category,a.keyword].join(" ")).includes(q)));grid.innerHTML="";for(const a of list){const card=document.createElement("article");card.className="article-card";const tag=document.createElement("span");tag.className="tag";tag.textContent=a.category;const h=document.createElement("h3");h.textContent=a.title;const p=document.createElement("p");p.textContent=a.summary;const link=document.createElement("a");link.href=a.url;link.textContent="مطالعه مقاله";card.append(tag,h,p,link);grid.append(card)}count.textContent=new Intl.NumberFormat("fa-IR").format(list.length)+" مقاله";meta.textContent=q?"نتایج جست‌وجو برای: "+input.value:"فهرست مقالات";empty.hidden=list.length>0;if(!list.length){empty.querySelector("h3").textContent=articles.length?"مقاله‌ای با این مشخصات پیدا نشد":"فهرست مقالات در حال بارگذاری است";empty.querySelector("p").textContent=articles.length?"عبارت جست‌وجو یا دسته‌بندی را تغییر دهید.":"مقالات پس از دریافت فهرست نمایش داده می‌شوند."}}
+async function load(){try{const xml=await fetch("sitemap.xml").then(r=>{if(!r.ok)throw Error("sitemap");return r.text()});const doc=new DOMParser().parseFromString(xml,"application/xml");const urls=[...doc.querySelectorAll("url loc")].map(n=>n.textContent).filter(u=>u.endsWith(".html"));const pages=await Promise.all(urls.map(async u=>{try{const html=await fetch(u).then(r=>r.ok?r.text():"");if(!html)return null;const d=new DOMParser().parseFromString(html,"text/html");return {title:d.querySelector("h1")?.textContent?.trim()||"مقاله حقوقی",summary:d.querySelector('meta[name="description"]')?.content||d.querySelector(".article-lead")?.textContent||"",category:d.querySelector(".eyebrow")?.textContent?.trim()||"حقوق ملکی",keyword:d.querySelector(".article-meta")?.textContent||"",url:u}}catch{return null}}));articles=pages.filter(Boolean);render()}catch{empty.hidden=false;empty.querySelector("h3").textContent="بارگذاری فهرست مقالات ممکن نشد";empty.querySelector("p").textContent="لطفاً بعداً دوباره صفحه را بارگذاری کنید."}}
+form.addEventListener("submit",e=>{e.preventDefault();render()});input.addEventListener("input",render);cats.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;active=b.dataset.category;cats.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()});const y=document.getElementById("year");if(y)y.textContent=new Date().toLocaleDateString("fa-IR-u-nu-latn",{year:"numeric"});load();
