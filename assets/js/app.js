@@ -1,4 +1,13 @@
-const articles = [];
+const articles = [
+  {
+    title: "قانون الزام به ثبت رسمی معاملات املاک؛ آثار و شرایط اجرا",
+    category: "اسناد و ثبت املاک",
+    summary: "بررسی دامنه قانون الزام به ثبت رسمی معاملات اموال غیرمنقول، شرط زمانی اجرای ماده ۱، آثار ثبت‌نکردن معامله و نقش دفاتر اسناد رسمی.",
+    url: "articles/official-registration-real-estate.html",
+    keywords: ["قانون الزام به ثبت رسمی معاملات اموال غیرمنقول","ثبت رسمی ملک","قولنامه","مبایعه نامه","سند عادی","دفترخانه","سامانه ثبت الکترونیک اسناد"],
+    content: "معاملات املاک ثبت اسناد مالکیت دعاوی ملکی"
+  }
+];
 const grid = document.getElementById("article-grid");
 const empty = document.getElementById("empty-state");
 const count = document.getElementById("result-count");
@@ -22,14 +31,14 @@ function render(){
     const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = article.category;
     const title = document.createElement("h3"); title.textContent = article.title;
     const summary = document.createElement("p"); summary.textContent = article.summary;
-    const link = document.createElement("a"); link.href = article.url; link.textContent = "مطالعه مطلب ←";
+    const link = document.createElement("a"); link.href = article.url; link.textContent = "مطالعه مقاله";
     card.append(tag,title,summary,link); grid.append(card);
   });
-  count.textContent = new Intl.NumberFormat("fa-IR").format(filtered.length) + " مطلب";
-  meta.textContent = query ? "نتایج جست‌وجو برای: " + searchInput.value : "فهرست مطالب";
+  count.textContent = new Intl.NumberFormat("fa-IR").format(filtered.length) + " مقاله";
+  meta.textContent = query ? "نتایج جست‌وجو برای: " + searchInput.value : "فهرست مقالات";
   empty.hidden = filtered.length !== 0;
   if(filtered.length === 0 && articles.length > 0){
-    empty.querySelector("h3").textContent = "مطلبی با این مشخصات پیدا نشد";
+    empty.querySelector("h3").textContent = "مقاله‌ای با این مشخصات پیدا نشد";
     empty.querySelector("p").textContent = "عبارت جست‌وجو یا دسته‌بندی انتخاب‌شده را تغییر دهید.";
   }
 }
