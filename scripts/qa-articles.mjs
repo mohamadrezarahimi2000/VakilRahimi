@@ -1,3 +1,4 @@
+// Automated repository QA; unresolved relative links are non-blocking warnings pending manual confirmation.
 import fs from "node:fs/promises";
 import path from "node:path";
 
