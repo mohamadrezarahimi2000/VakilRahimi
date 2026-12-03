@@ -1,0 +1,27 @@
+name: Article quality checks
+
+on:
+  push:
+    branches:
+      - draft-legal-articles-batch-1
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit article structure and SEO metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run article QA
+        run: node scripts/qa-articles.mjs
